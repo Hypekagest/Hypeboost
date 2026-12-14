@@ -1,8 +1,19 @@
-using Microsoft.UI.Xaml;
-namespace HypeBoost;
-public partial class App : Application
+using System;
+using System.IO;
+using System.Windows;
+namespace HypeBoost
 {
-    Window? _w;
-    public App() { InitializeComponent(); }
-    protected override void OnLaunched(LaunchActivatedEventArgs args) { _w = new MainWindow(); _w.Activate(); }
+    public partial class App : Application
+    {
+        public App()
+        {
+            // Se qualcosa va storto mostra l'errore e lo salva, invece di chiudersi in silenzio
+            DispatcherUnhandledException += (s, e) =>
+            {
+                try { Directory.CreateDirectory(Engine.AppDir); File.AppendAllText(Path.Combine(Engine.AppDir, "crash.log"), DateTime.Now + "\n" + e.Exception + "\n\n"); } catch { }
+                MessageBox.Show(e.Exception.Message, "HypeBoost: errore", MessageBoxButton.OK, MessageBoxImage.Error);
+                e.Handled = true;
+            };
+        }
+    }
 }

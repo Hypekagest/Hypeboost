@@ -1,0 +1,1269 @@
+{
+ "version": 1,
+ "author": "Hypekagest",
+ "services": [
+  {
+   "n": "DiagTrack",
+   "d": "Telemetria e esperienze utente",
+   "c": "consigliato",
+   "g": "Telemetria"
+  },
+  {
+   "n": "dmwappushservice",
+   "d": "Routing messaggi WAP push",
+   "c": "consigliato",
+   "g": "Telemetria"
+  },
+  {
+   "n": "NvTelemetryContainer",
+   "d": "Telemetria NVIDIA",
+   "c": "consigliato",
+   "g": "Telemetria"
+  },
+  {
+   "n": "WerSvc",
+   "d": "Segnalazione errori Windows",
+   "c": "consigliato",
+   "g": "Diagnostica"
+  },
+  {
+   "n": "diagnosticshub.standardcollector.service",
+   "d": "Raccolta diagnostica",
+   "c": "consigliato",
+   "g": "Diagnostica"
+  },
+  {
+   "n": "PcaSvc",
+   "d": "Assistente compatibilità programmi",
+   "c": "consigliato",
+   "g": "Diagnostica"
+  },
+  {
+   "n": "DPS",
+   "d": "Criteri di diagnostica",
+   "c": "da valutare",
+   "g": "Diagnostica"
+  },
+  {
+   "n": "WdiServiceHost",
+   "d": "Host servizio diagnostica",
+   "c": "da valutare",
+   "g": "Diagnostica"
+  },
+  {
+   "n": "MapsBroker",
+   "d": "Mappe scaricate",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "lfsvc",
+   "d": "Geolocalizzazione",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "RetailDemo",
+   "d": "Modalità demo negozio",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Fax",
+   "d": "Fax",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "TapiSrv",
+   "d": "Telefonia",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "SmsRouter",
+   "d": "Router SMS",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "SEMgrSvc",
+   "d": "Pagamenti NFC",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "fhsvc",
+   "d": "Cronologia file",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "WpcMonSvc",
+   "d": "Controllo genitori",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "TrkWks",
+   "d": "Distributed Link Tracking",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "PhoneSvc",
+   "d": "Servizio telefono",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "WalletService",
+   "d": "Portafoglio",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "InstallService",
+   "d": "Installazione Microsoft Store — blocca download/aggiornamenti Store e giochi Xbox",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "WpnService",
+   "d": "Notifiche push",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "defragsvc",
+   "d": "Ottimizzazione unità",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "SDRSVC",
+   "d": "Backup e ripristino",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "wlidsvc",
+   "d": "Accesso account Microsoft — necessario per login Xbox Game Pass e Store",
+   "c": "critico",
+   "g": "Windows extra"
+  },
+  {
+   "n": "ClipSVC",
+   "d": "Licenze Microsoft Store — necessario per verificare licenze giochi Store/Game Pass",
+   "c": "critico",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Schedule",
+   "d": "Utilità di pianificazione",
+   "c": "critico",
+   "g": "Windows extra"
+  },
+  {
+   "n": "VSS",
+   "d": "Copia shadow (punti di ripristino)",
+   "c": "critico",
+   "g": "Windows extra"
+  },
+  {
+   "n": "StorSvc",
+   "d": "Servizio di archiviazione",
+   "c": "critico",
+   "g": "Windows extra"
+  },
+  {
+   "n": "WMPNetworkSvc",
+   "d": "Condivisione Windows Media Player",
+   "c": "consigliato",
+   "g": "Media"
+  },
+  {
+   "n": "WFDSConMgrSvc",
+   "d": "Wi-Fi Direct",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "AJRouter",
+   "d": "Router AllJoyn",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "ALG",
+   "d": "Gateway livello applicazione",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "RemoteRegistry",
+   "d": "Registro remoto",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "WinRM",
+   "d": "Gestione remota Windows",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "CscService",
+   "d": "File offline",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "CDPSvc",
+   "d": "Piattaforma dispositivi connessi",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "icssvc",
+   "d": "Hotspot mobile",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "TermService",
+   "d": "Desktop remoto",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "LanmanServer",
+   "d": "Condivisione file e stampanti",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "SSDPSRV",
+   "d": "Scoperta dispositivi SSDP",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "upnphost",
+   "d": "Host dispositivi UPnP",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "SharedAccess",
+   "d": "Condivisione connessione Internet",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "LanmanWorkstation",
+   "d": "Workstation (unità di rete)",
+   "c": "critico",
+   "g": "Rete"
+  },
+  {
+   "n": "SCardSvr",
+   "d": "Smart card",
+   "c": "consigliato",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "SensrSvc",
+   "d": "Monitoraggio sensori",
+   "c": "consigliato",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "SensorService",
+   "d": "Servizio sensori",
+   "c": "consigliato",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "WbioSrvc",
+   "d": "Biometria (Windows Hello)",
+   "c": "da valutare",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "FrameServer",
+   "d": "Server fotocamera",
+   "c": "da valutare",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "bthserv",
+   "d": "Supporto Bluetooth",
+   "c": "critico",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "TextInputManagementService",
+   "d": "Tastiera touch e input",
+   "c": "critico",
+   "g": "Dispositivi"
+  },
+  {
+   "n": "PrintNotify",
+   "d": "Notifiche stampante",
+   "c": "consigliato",
+   "g": "Periferiche"
+  },
+  {
+   "n": "Spooler",
+   "d": "Spooler di stampa",
+   "c": "da valutare",
+   "g": "Periferiche"
+  },
+  {
+   "n": "Stisvc",
+   "d": "Acquisizione immagini",
+   "c": "da valutare",
+   "g": "Periferiche"
+  },
+  {
+   "n": "wisvc",
+   "d": "Windows Insider",
+   "c": "consigliato",
+   "g": "Aggiornamenti"
+  },
+  {
+   "n": "DoSvc",
+   "d": "Ottimizzazione recapito",
+   "c": "consigliato",
+   "g": "Aggiornamenti"
+  },
+  {
+   "n": "wuauserv",
+   "d": "Windows Update",
+   "c": "consigliato",
+   "g": "Aggiornamenti"
+  },
+  {
+   "n": "UsoSvc",
+   "d": "Update Orchestrator",
+   "c": "consigliato",
+   "g": "Aggiornamenti"
+  },
+  {
+   "n": "BITS",
+   "d": "Trasferimento intelligente in background",
+   "c": "da valutare",
+   "g": "Aggiornamenti"
+  },
+  {
+   "n": "WSearch",
+   "d": "Windows Search (indicizzazione)",
+   "c": "consigliato",
+   "g": "Indicizzazione"
+  },
+  {
+   "n": "SysMain",
+   "d": "SysMain (Superfetch) — precarica app in RAM; utile chiuderlo su HDD se causa picchi disco",
+   "c": "da valutare",
+   "g": "Indicizzazione"
+  },
+  {
+   "n": "edgeupdate",
+   "d": "Aggiornamenti Edge",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "edgeupdatem",
+   "d": "Aggiornamenti Edge (manuale)",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "gupdate",
+   "d": "Aggiornamenti Google",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "gupdatem",
+   "d": "Aggiornamenti Google (manuale)",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "AdobeARMservice",
+   "d": "Aggiornamenti Adobe Reader",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "AGSService",
+   "d": "Adobe Genuine Service",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "AGMService",
+   "d": "Adobe Genuine Monitor",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "AdskLicensingService",
+   "d": "Licenze Autodesk",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "ClickToRunSvc",
+   "d": "Office Click-to-Run",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "LxssManager",
+   "d": "WSL",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "com.docker.service",
+   "d": "Docker Desktop",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "MSSQLSERVER",
+   "d": "SQL Server",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "SQLBrowser",
+   "d": "SQL Browser",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "vmms",
+   "d": "Hyper-V",
+   "c": "da valutare",
+   "g": "Virtualizzazione"
+  },
+  {
+   "n": "VMAuthdService",
+   "d": "VMware Authorization",
+   "c": "da valutare",
+   "g": "Virtualizzazione"
+  },
+  {
+   "n": "XblAuthManager",
+   "d": "Xbox Live Auth — necessario per accedere a giochi Xbox Game Pass / Microsoft Store",
+   "c": "critico",
+   "g": "Xbox"
+  },
+  {
+   "n": "XblGameSave",
+   "d": "Xbox Game Save — sincronizzazione salvataggi cloud su giochi Xbox / Game Pass",
+   "c": "critico",
+   "g": "Xbox"
+  },
+  {
+   "n": "XboxNetApiSvc",
+   "d": "Xbox Networking — multiplayer e party su giochi Xbox / Game Pass",
+   "c": "critico",
+   "g": "Xbox"
+  },
+  {
+   "n": "XboxGipSvc",
+   "d": "Accessori Xbox — supporto controller Xbox wireless e adattatori ufficiali",
+   "c": "critico",
+   "g": "Xbox"
+  },
+  {
+   "n": "GamingServices",
+   "d": "Xbox Gaming Services — richiesto per avviare giochi Xbox Game Pass / Store",
+   "c": "critico",
+   "g": "Xbox"
+  },
+  {
+   "n": "GamingServicesNet",
+   "d": "Xbox Gaming Services Net — servizi di rete per Xbox Game Pass / Store",
+   "c": "critico",
+   "g": "Xbox"
+  }
+ ],
+ "processes": [
+  {
+   "n": "OneDrive.exe",
+   "d": "OneDrive",
+   "c": "consigliato",
+   "g": "Cloud"
+  },
+  {
+   "n": "Dropbox.exe",
+   "d": "Dropbox",
+   "c": "consigliato",
+   "g": "Cloud"
+  },
+  {
+   "n": "GoogleDriveFS.exe",
+   "d": "Google Drive",
+   "c": "consigliato",
+   "g": "Cloud"
+  },
+  {
+   "n": "MEGAsync.exe",
+   "d": "MEGA",
+   "c": "consigliato",
+   "g": "Cloud"
+  },
+  {
+   "n": "ms-teams.exe",
+   "d": "Microsoft Teams",
+   "c": "consigliato",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Teams.exe",
+   "d": "Teams classico",
+   "c": "consigliato",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Skype.exe",
+   "d": "Skype",
+   "c": "consigliato",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Slack.exe",
+   "d": "Slack",
+   "c": "consigliato",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Zoom.exe",
+   "d": "Zoom",
+   "c": "consigliato",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Telegram.exe",
+   "d": "Telegram",
+   "c": "da valutare",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "WhatsApp.exe",
+   "d": "WhatsApp",
+   "c": "da valutare",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Discord.exe",
+   "d": "Discord",
+   "c": "da valutare",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "OUTLOOK.EXE",
+   "d": "Outlook",
+   "c": "da valutare",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "olk.exe",
+   "d": "Nuovo Outlook",
+   "c": "da valutare",
+   "g": "Comunicazione"
+  },
+  {
+   "n": "Widgets.exe",
+   "d": "Widget di Windows",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "WidgetService.exe",
+   "d": "Servizio widget",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "PhoneExperienceHost.exe",
+   "d": "Collegamento al telefono",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "YourPhone.exe",
+   "d": "Your Phone",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Cortana.exe",
+   "d": "Cortana",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Microsoft.Photos.exe",
+   "d": "Foto",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Video.UI.exe",
+   "d": "Film e TV",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Music.UI.exe",
+   "d": "Musica",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "HxOutlook.exe",
+   "d": "Posta e Calendario",
+   "c": "consigliato",
+   "g": "Windows extra"
+  },
+  {
+   "n": "Everything.exe",
+   "d": "Everything (ricerca file)",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "SearchApp.exe",
+   "d": "Ricerca Windows",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "GameBar.exe",
+   "d": "Xbox Game Bar (rompe Win+G)",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "GameBarPresenceWriter.exe",
+   "d": "Game Bar presence",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "GameBarFTServer.exe",
+   "d": "Game Bar server",
+   "c": "da valutare",
+   "g": "Windows extra"
+  },
+  {
+   "n": "msedgewebview2.exe",
+   "d": "WebView2 (usato da launcher e app)",
+   "c": "critico",
+   "g": "Windows extra"
+  },
+  {
+   "n": "GoogleUpdate.exe",
+   "d": "Aggiornamenti Google",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "MicrosoftEdgeUpdate.exe",
+   "d": "Aggiornamenti Edge",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "AdobeARM.exe",
+   "d": "Aggiornamenti Adobe",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "jusched.exe",
+   "d": "Aggiornamenti Java",
+   "c": "consigliato",
+   "g": "Aggiornatori"
+  },
+  {
+   "n": "AdobeIPCBroker.exe",
+   "d": "Adobe IPC Broker",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "CCXProcess.exe",
+   "d": "Adobe CCX",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "Adobe Desktop Service.exe",
+   "d": "Adobe Desktop Service",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "Creative Cloud.exe",
+   "d": "Creative Cloud",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "CCLibrary.exe",
+   "d": "Libreria Creative Cloud",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "CoreSync.exe",
+   "d": "Adobe CoreSync",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "Adobe CEF Helper.exe",
+   "d": "Adobe CEF Helper",
+   "c": "consigliato",
+   "g": "Adobe"
+  },
+  {
+   "n": "AdskAccessCore.exe",
+   "d": "Autodesk Access",
+   "c": "consigliato",
+   "g": "CAD"
+  },
+  {
+   "n": "AutodeskDesktopApp.exe",
+   "d": "Autodesk Desktop App",
+   "c": "consigliato",
+   "g": "CAD"
+  },
+  {
+   "n": "acad.exe",
+   "d": "AutoCAD",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "Revit.exe",
+   "d": "Revit",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "Inventor.exe",
+   "d": "Inventor",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "SLDWORKS.exe",
+   "d": "SolidWorks",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "Fusion360.exe",
+   "d": "Fusion 360",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "FreeCAD.exe",
+   "d": "FreeCAD",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "SketchUp.exe",
+   "d": "SketchUp",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "3dsmax.exe",
+   "d": "3ds Max",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "maya.exe",
+   "d": "Maya",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "Rhino.exe",
+   "d": "Rhinoceros",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "blender.exe",
+   "d": "Blender",
+   "c": "da valutare",
+   "g": "CAD"
+  },
+  {
+   "n": "Photoshop.exe",
+   "d": "Photoshop",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "Illustrator.exe",
+   "d": "Illustrator",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "InDesign.exe",
+   "d": "InDesign",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "AfterFX.exe",
+   "d": "After Effects",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "Adobe Premiere Pro.exe",
+   "d": "Premiere Pro",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "Audition.exe",
+   "d": "Audition",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "Resolve.exe",
+   "d": "DaVinci Resolve",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "gimp-2.10.exe",
+   "d": "GIMP",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "krita.exe",
+   "d": "Krita",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "Audacity.exe",
+   "d": "Audacity",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "Figma.exe",
+   "d": "Figma",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "FL64.exe",
+   "d": "FL Studio",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "obs64.exe",
+   "d": "OBS Studio",
+   "c": "da valutare",
+   "g": "Editing"
+  },
+  {
+   "n": "WINWORD.EXE",
+   "d": "Word",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "EXCEL.EXE",
+   "d": "Excel",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "POWERPNT.EXE",
+   "d": "PowerPoint",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "ONENOTE.EXE",
+   "d": "OneNote",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "MSACCESS.EXE",
+   "d": "Access",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "OfficeClickToRun.exe",
+   "d": "Office Click-to-Run",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "Acrobat.exe",
+   "d": "Adobe Acrobat",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "AcroRd32.exe",
+   "d": "Adobe Reader",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "Notion.exe",
+   "d": "Notion",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "Obsidian.exe",
+   "d": "Obsidian",
+   "c": "da valutare",
+   "g": "Ufficio"
+  },
+  {
+   "n": "devenv.exe",
+   "d": "Visual Studio",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "Code.exe",
+   "d": "Visual Studio Code",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "idea64.exe",
+   "d": "IntelliJ IDEA",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "pycharm64.exe",
+   "d": "PyCharm",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "studio64.exe",
+   "d": "Android Studio",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "Docker Desktop.exe",
+   "d": "Docker Desktop",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "Postman.exe",
+   "d": "Postman",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "GitHubDesktop.exe",
+   "d": "GitHub Desktop",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "claude.exe",
+   "d": "Claude",
+   "c": "da valutare",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "VBCSCompiler.exe",
+   "d": "Compilatore C# in background",
+   "c": "consigliato",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "MSBuild.exe",
+   "d": "MSBuild in background",
+   "c": "consigliato",
+   "g": "Sviluppo"
+  },
+  {
+   "n": "chrome.exe",
+   "d": "Google Chrome",
+   "c": "da valutare",
+   "g": "Browser"
+  },
+  {
+   "n": "msedge.exe",
+   "d": "Microsoft Edge",
+   "c": "da valutare",
+   "g": "Browser"
+  },
+  {
+   "n": "firefox.exe",
+   "d": "Firefox",
+   "c": "da valutare",
+   "g": "Browser"
+  },
+  {
+   "n": "opera.exe",
+   "d": "Opera",
+   "c": "da valutare",
+   "g": "Browser"
+  },
+  {
+   "n": "brave.exe",
+   "d": "Brave",
+   "c": "da valutare",
+   "g": "Browser"
+  },
+  {
+   "n": "vivaldi.exe",
+   "d": "Vivaldi",
+   "c": "da valutare",
+   "g": "Browser"
+  },
+  {
+   "n": "Spotify.exe",
+   "d": "Spotify",
+   "c": "da valutare",
+   "g": "Media"
+  },
+  {
+   "n": "iTunes.exe",
+   "d": "iTunes",
+   "c": "consigliato",
+   "g": "Media"
+  },
+  {
+   "n": "iTunesHelper.exe",
+   "d": "iTunes Helper",
+   "c": "consigliato",
+   "g": "Media"
+  },
+  {
+   "n": "wallpaper64.exe",
+   "d": "Wallpaper Engine",
+   "c": "consigliato",
+   "g": "Media"
+  },
+  {
+   "n": "wallpaper32.exe",
+   "d": "Wallpaper Engine (32 bit)",
+   "c": "consigliato",
+   "g": "Media"
+  },
+  {
+   "n": "Rainmeter.exe",
+   "d": "Rainmeter",
+   "c": "da valutare",
+   "g": "Media"
+  },
+  {
+   "n": "Plex Media Server.exe",
+   "d": "Plex Media Server",
+   "c": "da valutare",
+   "g": "Media"
+  },
+  {
+   "n": "qbittorrent.exe",
+   "d": "qBittorrent",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "utorrent.exe",
+   "d": "uTorrent",
+   "c": "consigliato",
+   "g": "Rete"
+  },
+  {
+   "n": "TeamViewer.exe",
+   "d": "TeamViewer",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "AnyDesk.exe",
+   "d": "AnyDesk",
+   "c": "da valutare",
+   "g": "Rete"
+  },
+  {
+   "n": "NVIDIA Web Helper.exe",
+   "d": "NVIDIA Web Helper",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "NVIDIA Share.exe",
+   "d": "NVIDIA Share",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "Overwolf.exe",
+   "d": "Overwolf",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "LGHUB.exe",
+   "d": "Logitech G HUB — chiuderlo può disattivare profili DPI, macro o RGB mouse/tastiera",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "iCUE.exe",
+   "d": "Corsair iCUE — chiuderlo può disattivare curve ventole, profili DPI, macro o RGB",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "SteelSeriesGGClient.exe",
+   "d": "SteelSeries GG — chiuderlo può disattivare Sonar audio, profili DPI e macro",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "Razer Synapse 3.exe",
+   "d": "Razer Synapse — chiuderlo può disattivare profili DPI, macro o illuminazione Chroma",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "HWiNFO64.exe",
+   "d": "HWiNFO",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "RadeonSoftware.exe",
+   "d": "Radeon Software",
+   "c": "da valutare",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "MSIAfterburner.exe",
+   "d": "MSI Afterburner (profili OC)",
+   "c": "critico",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "RTSS.exe",
+   "d": "RivaTuner Statistics Server",
+   "c": "critico",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "RtkAudUService64.exe",
+   "d": "Realtek Audio Service",
+   "c": "critico",
+   "g": "Overlay e periferiche"
+  },
+  {
+   "n": "AMDRSServ.exe",
+   "d": "Radeon Software Service",
+   "c": "critico",
+   "g": "Overlay e periferiche"
+  }
+ ],
+ "protected": [
+  "audiodg",
+  "audioendpointbuilder",
+  "audiosrv",
+  "battle.net",
+  "battleye",
+  "beservice",
+  "bfe",
+  "conhost",
+  "cryptsvc",
+  "csrss",
+  "ctfmon",
+  "dcomlaunch",
+  "dhcp",
+  "dnscache",
+  "dwm",
+  "eadesktop",
+  "easyanticheat",
+  "easyanticheat_eos",
+  "epicgameslauncher",
+  "eventlog",
+  "explorer",
+  "fontdrvhost",
+  "gpsvc",
+  "hypeboost",
+  "idle",
+  "lsass",
+  "lsm",
+  "memcompression",
+  "mpssvc",
+  "msmpeng",
+  "netprofm",
+  "nlasvc",
+  "nsi",
+  "nvcontainer",
+  "nvdisplay.container",
+  "plugplay",
+  "power",
+  "profsvc",
+  "registry",
+  "rpceptmapper",
+  "rpcss",
+  "runtimebroker",
+  "samss",
+  "searchhost",
+  "securityhealthservice",
+  "securityhealthsystray",
+  "services",
+  "shellexperiencehost",
+  "sihost",
+  "smss",
+  "startmenuexperiencehost",
+  "steam",
+  "steamwebhelper",
+  "svchost",
+  "system",
+  "textinputhost",
+  "themes",
+  "vgc",
+  "vgtray",
+  "windefend",
+  "wininit",
+  "winlogon",
+  "winmgmt",
+  "wlansvc",
+  "wmiprvse"
+ ]
+}
