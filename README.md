@@ -1,41 +1,72 @@
-# HypeBoost v2.0 by Hypekagest
+# HypeBoost v4.0 — Holy Grail Gaming Suite by Hypekagest © 2026
 
-Ottimizzatore gaming per Windows 10/11 ispirato a *SmartClose*: cattura uno snapshot di sistema, chiude in sicurezza servizi e processi non necessari durante il gioco, imposta opzionalmente il piano energetico ad alte prestazioni e ripristina tutto al termine.
+Suite completa di ottimizzazione gaming per Windows 10/11 (**100% Zero-WinRing0**, nessun driver kernel, anti-cheat safe, universale per Intel + AMD e NVIDIA + Radeon).
 
-Un solo `.exe` leggero (~0,5–0,7 MB), nessuna installazione richiesta: utilizza `.NET Framework 4.8`, gia' incluso in Windows 10 (1903+) e Windows 11.
+> **Progettata per affiancare RyzenTuner**: `HypeBoost` prepara Windows, gestisce processi/affinità CPU, pulisce cache shader, ottimizza i config dei singoli giochi e misura FPS/1% Low/stutter in tempo reale; `RyzenTuner` resta dedicato al tuning hardware AMD (CO, PBO2, OC, DRAM, GPU).
 
-## Novita' principali (v2.0)
+## Novità v4.0 (Full Holy Grail Suite)
 
-- **Ripristino de-elevato + argomenti**: i processi chiusi vengono riaperti con privilegi utente standard (tramite token di `explorer.exe`) preservando riga di comando e cartella di lavoro.
-- **Chiusura sicura multi-processo**: per app come Chrome, Edge o Discord invia prima `CloseMainWindow` a tutte le finestre; se una finestra resta aperta (es. salvataggio in attesa), salta l'intero gruppo senza terminare i worker in background.
-- **Dipendenze servizi & diagnostica PPL**: ferma prima i servizi dipendenti non protetti e li riavvia in ordine inverso al ripristino; segnala chiaramente i servizi protetti da Windows (PPL/TrustedInstaller).
-- **Snapshot atomici & misura RAM reale**: scrittura atomica (`snapshot.json.tmp`), chiusura corretta di tutti gli handle `Process`, calcolo RAM fisica liberata tramite `GlobalMemoryStatusEx` e memoria privata per gruppo.
-- **Profili & Preset**: profili multipli salvati in `%LocalAppData%\HypeBoost\profiles.json` con preset *Competitivo*, *Gaming + Streaming* e *Leggero*.
-- **Ricerca, filtri, ordinamento e colonne informative**: CPU %, memoria privata, livello, tooltip con descrizione/produttore.
-- **Power Plan & Auto-Boost + System Tray**: cambio automatico piano energetico (*Prestazioni Eccellenti / Elevate*), monitoraggio giochi Steam/Epic/custom, icona nella tray di sistema.
-- **Terminale avanzato & aggiornamenti GitHub**: copia/esporta/pulisci log, aggiornamento `config.json` e controllo release da GitHub.
+- **Centro Giochi & Profili per singolo titolo** (*Steam, Epic, Battle.net, GOG, EA, Ubisoft, XboxGames*):
+  - **Rilevamento Anti-Cheat automatico** (*EasyAntiCheat, BattlEye, Ricochet, Vanguard, EA AntiCheat, VAC*).
+  - **Exploit Protection CFG OFF per singolo `.exe`** (override sicuro `Set-ProcessMitigation`, mai globale) + **Esclusione Windows Defender** per cartella gioco (1-click reversibile, con blocco radici di sistema) + **Toggle FSO** per singolo eseguibile.
+  - **Affinità CPU per singolo gioco**: *Default Windows*, *Solo P-Core* (Intel ibridi 12ª/13ª/14ª/Core Ultra) o *Solo CCD Primario 3D V-Cache* (Ryzen Dual-CCD X3D).
+  - **Upscaler DLL Inspector** (*DLSS, DLSS FG, FSR 2/3/3.1+, XeSS*): rileva versione esatta e segnala DLL datate; consente lo **swap locale con backup automatico `.hypeboost.bak`** *esclusivamente* sui titoli single-player senza anti-cheat (blocco rigido zero-ban sui giochi protetti).
+- **Dynamic ProBalance** (stile Process Lasso): durante il boost monitora picchi CPU in background (>12%) e limita temporaneamente i processi rumorosi su `BelowNormal` + core secondari, ripristinandoli quando tornano a riposo.
+- **Shader Cache Doctor**: misura in tempo reale le cache **AMD Adrenalin**, **NVIDIA** e **Windows DirectX (`D3DSCache`)** con pulizia 1-click sicura post-aggiornamento driver.
+- **Input Latency & DPC Watch**:
+  - Nuovi tweak OS 1-click reversibili: **Sospensione Selettiva USB OFF** e **Accelerazione Mouse Windows (1:1 Raw) OFF** con applicazione live (`SPI_SETMOUSE`).
+  - **Top Driver DPC Watch** integrato nello Stuttermeter per evidenziare subito i driver `.sys` più lenti.
+- **Multi-Game Config Optimizer Hub + "Applica & A/B"**:
+  - Supporta **Call of Duty**, **Unreal Engine 4/5 (`Engine.ini` auto-discovery VRAM-aware)**, **Fortnite**, **Apex Legends** e **Counter-Strike 2** — tutti con **backup automatico `.hypeboost.bak`**, guardia Sola Lettura, ripristino 1-click e avvio diretto del **Benchmark A/B** per verificare il guadagno sugli 1% Low.
+
+## Novità v3.1 (FPS, GPU Advisor & Call of Duty)
+
+- **GPU Architecture & Upscaler Advisor**: riconosce automaticamente vendor, architettura e VRAM della GPU primaria (es. **AMD RDNA 2 / RX 6900 XT** -> `FSR 3.1` vs avviso overhead INT8 di FSR 4; **RDNA 4** -> `FSR 4 FP8`; **RTX** -> `DLSS + Reflex`; **Intel Arc** -> `XeSS XMX`) + consiglio cap FPS in-game calibrato sugli Hz del monitor.
+- **Ottimizzatore Config Giochi — Call of Duty (1-Click con backup automatico `.hypeboost.bak`)**:
+  - Calcola `RendererWorkerCount` sui **core fisici P-core reali** (`GetLogicalProcessorInformationEx`, escludendo SMT/E-core e rispettando singolo CCD sui Ryzen Dual-CCD X3D).
+  - Calibra `VideoMemoryScale` sulla VRAM reale (`0.60` ≤8 GB, `0.70` 10–12 GB, `0.80` ≥16 GB), ottimizza `AsyncCompute` e `GPUUploadHeaps`, rispetta i file in Sola Lettura e offre ripristino 1-click dal backup automatico.
+- **Nuovi tweak OS Gaming reversibili (backup automatico a 3 stati)**:
+  - `MMCSS NetworkThrottlingIndex` (`0xFFFFFFFF` anti-jitter rete), **GameDVR / cattura in background**, **PCIe Link State Power Management (ASPM)** e **GPU MSI Mode** (solo GPU primaria, mai controller dischi).
+- **Toggle FSO per singolo gioco** (`Disable Fullscreen Optimizations`) nella vista *Giochi & Auto-Boost* preservando eventuali altri flag di compatibilità Windows.
+
+## Base v3.0 (Fase 1 + Fase 2)
+
+- **Migrazione a `.NET 10` WPF (`net10.0-windows`)** con architettura modulare (`Models/`, `Services/`, `Views/`).
+- **Interfaccia scura moderna continua (`WindowChrome` + DWM dark frame)** con barra di navigazione laterale a 5 viste (*Boost & Liste*, *FPS, HUD & Stutter*, *Game-Boost & OS*, *Giochi & Auto-Boost*, *Impostazioni & Sicurezza*).
+- **Game-Boost Pro**:
+  - **Timer Resolution 0.5 ms** (`NtSetTimerResolution`) *solo* durante il boost, ripristinata all'uscita.
+  - **Standby List RAM Purge** stile ISLC (manuale 1-click e automatica con cooldown 60s).
+  - **Modalità `Chiudi` / `Limita` per singolo processo**: sposta browser/Discord/OBS a priorità `BelowNormal` e sui core secondari con ripristino esatto (guardia anti-riuso PID).
+  - **Audit Gaming Windows 1-Click reversibile** (*MMCSS Gaming*, *Game Mode*, *MPO*, *HAGS*, *Power Plan* X3D-aware, *NetworkThrottlingIndex*, *GameDVR*, *PCIe ASPM*, *GPU MSI Mode*) con **backup automatico a 3 stati**.
+- **Suite FPS, Micro-HUD, A/B & Stuttermeter (100% ETW nativo, anti-cheat safe)**:
+  - **Monitor FPS / Frametime / 1% Low / 0.1% Low live** via ETW (`HypeBoostFpsEtw`).
+  - **Gaming Micro-HUD click-through** personalizzabile (posizione, layout orizzontale/verticale, opacità, font, metriche) con toggle rapido **`Ctrl+Alt+H`**.
+  - **Benchmark A/B Prima/Dopo** in-game con verdetto oggettivo su Avg FPS, 1% Low, 0.1% Low e P99 Frametime + export `.md`.
+  - **Stuttermeter (ETW Flight Recorder 16 MB zero-alloc)** con sessioni isolate (`HypeBoostStutterEtw` / `HypeBoostKernelStutterEtw`) e pulsanti **1-click `"Limita"` / `"Chiudi"`** sul processo colpevole.
+  - **Audit Colli di Bottiglia Hardware**: Resizable BAR / AMD SAM (`cfgmgr32.dll`), VBS/HVCI, refresh rate monitor, RAM hogs e `RendererWorkerCount` Call of Duty.
+- **Sicurezza & Usabilità**:
+  - `SecurityHelper`: link GitHub sempre aperti **de-elevati** tramite `explorer.exe`, pinning HTTPS sugli host GitHub per `config.json`/release, path assoluti `System32\schtasks.exe`.
+  - **Game Discovery multi-store**: Steam, Epic Games, Battle.net, GOG, EA, Ubisoft, XboxGames.
+  - **Hotkey globali**: `Ctrl+Alt+B` (Boost/Ripristina), `Ctrl+Alt+R` (Pulizia Standby RAM), `Ctrl+Alt+H` (Micro-HUD).
+  - **Avvio automatico con Windows** tramite Task Scheduler (`--startup`) con riduzione in System Tray.
+  - **Coesistenza cooperativa con `RyzenTuner`** e rilevamento automatico CPU **Dual-CCD X3D**.
 
 ## Compilazione
 
-Apri `HypeBoost.csproj` in Visual Studio 2022+ in modalita' `Release` (`Compila > Compila soluzione`) oppure da terminale:
+Requisiti: Windows 10/11 x64 e **.NET 10 SDK**.
 
 ```powershell
 dotnet restore HypeBoost.csproj
 dotnet build HypeBoost.csproj -c Release --no-restore
 ```
 
-Output: `bin\Release\net48\win-x64\HypeBoost.exe`.
+Output: `bin\Release\net10.0-windows\HypeBoost.exe`.
 
-## Risoluzione SmartScreen e verifica integrita'
+## Dati utente (`%LocalAppData%\HypeBoost\`)
 
-Poiche' l'eseguibile non e' firmato con certificato commerciale e richiede privilegi amministratore per gestire i servizi di Windows, Windows SmartScreen puo' mostrare un avviso al primo avvio.
-Usa la GitHub Action in `.github/workflows/release.yml` per generare release pubbliche accompagnate da `SHA256SUMS.txt` verificabili rispetto al codice sorgente.
-
-## Dati salvati
-
-Tutti i file utente sono salvati in `%LocalAppData%\HypeBoost\`:
-- `profiles.json` (profili e selezioni; migra automaticamente eventuale `selection.json`)
-- `settings.json` (impostazioni ed elenco giochi Auto-Boost)
+- `profiles.json` (profili e selezioni, con modalità `Chiudi` / `Limita`)
+- `settings.json` (impostazioni generali, Game-Boost Pro, Micro-HUD, giochi monitorati; migra automaticamente v2/v3)
+- `os_gaming_backup.json` (backup originale a 3 stati delle chiavi di registro Windows)
+- `ingame_ab_compare.json` (sessioni salvate del Benchmark A/B)
 - `snapshot.json` (stato temporaneo durante il boost attivo)
-- `config.json` (opzionale, se scaricato da GitHub; altrimenti usa il `config.json` accanto all'exe o quello incorporato)
 - `crash.log` (eventuali errori non gestiti)
