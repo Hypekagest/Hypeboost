@@ -7,7 +7,7 @@ namespace HypeBoost;
 
 /// <summary>
 /// Per-game "Holy Grail" control center service (100% anti-cheat safe):
-/// - Exploit Protection CFG per-executable override (Set-ProcessMitigation -Disable CFG / -Remove CFG).
+/// - Exploit Protection CFG per-executable override (Set-ProcessMitigation -Disable CFG / -Remove -Disable CFG).
 /// - Windows Defender per-game install directory exclusion (Add-MpPreference / Remove-MpPreference).
 /// - Anti-Cheat presence detector (EAC, BattlEye, Ricochet, Vanguard, EA AntiCheat, VAC).
 /// - Upscaler DLL Inspector (DLSS, DLSS FG, FSR 2/3/4, XeSS) with safe local DLL swap &amp; automatic .hypeboost.bak
@@ -51,7 +51,7 @@ public static class PerGameControlService
         string escaped = exeName.Replace("'", "''");
         string cmd = disable
             ? $"Set-ProcessMitigation -Name '{escaped}' -Disable CFG"
-            : $"Set-ProcessMitigation -Name '{escaped}' -Remove CFG";
+            : $"Set-ProcessMitigation -Name '{escaped}' -Remove -Disable CFG";
 
         var (code, output) = PowerShellRunner(cmd);
         if (code == 0)

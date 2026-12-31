@@ -353,9 +353,10 @@
         <!-- Sidebar laterale minimalista (icone monocromatiche Segoe Fluent, zero emoji) -->
         <Border Grid.Column="0" Background="{StaticResource BgSidebar}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,1,0" Padding="12,14">
           <DockPanel>
-            <!-- Selettore Tema Live in basso -->
-            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,0,0" Padding="6,12,6,2" Margin="0,10,0,0">
+            <!-- Selettore Tema Live & Link Suite in basso -->
+            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,0,0" Padding="6,10,6,2" Margin="0,10,0,0">
               <StackPanel>
+                <Button x:Name="BtnOpenRyzenTuner" Style="{StaticResource SmallBtn}" Content="⚡ Apri RyzenTuner" Foreground="#E87635" Margin="0,0,0,8" Visibility="Collapsed" Click="OnOpenRyzenTuner" ToolTip="Apri RyzenTuner Pure (CPU/DRAM/GPU Silicon Tuning — HypeSuite)"/>
                 <DockPanel VerticalAlignment="Center">
                   <TextBlock Text="Tema" FontSize="11.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
                   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -1162,6 +1163,7 @@
                         <CheckBox x:Name="ChkHudRam" Content="RAM" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
                         <CheckBox x:Name="ChkHudTimer" Content="Timer ms" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
                         <CheckBox x:Name="ChkHudBottleneck" Content="Bottleneck" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
+                        <CheckBox x:Name="ChkHudRyzenTuner" Content="RyzenTuner Live" Foreground="#E87635" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged" ToolTip="Mostra profilo attivo, Temp CPU e Vdroop letti da RyzenTuner senza doppio polling SMU"/>
                       </WrapPanel>
                     </StackPanel>
                   </Border>

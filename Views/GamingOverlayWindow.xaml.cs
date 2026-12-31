@@ -149,6 +149,7 @@ public partial class GamingOverlayWindow : Window
         TxtRam.FontSize = fs;
         TxtTimer.FontSize = fs;
         TxtBottleneck.FontSize = fs;
+        TxtRyzenTuner.FontSize = fs;
 
         TxtStatus.Visibility = _settings.ShowStatus ? Visibility.Visible : Visibility.Collapsed;
         PillFps.Visibility = _settings.ShowFps ? Visibility.Visible : Visibility.Collapsed;
@@ -158,6 +159,7 @@ public partial class GamingOverlayWindow : Window
         PillRam.Visibility = _settings.ShowRam ? Visibility.Visible : Visibility.Collapsed;
         PillTimer.Visibility = _settings.ShowTimer ? Visibility.Visible : Visibility.Collapsed;
         PillBottleneck.Visibility = _settings.ShowBottleneck ? Visibility.Visible : Visibility.Collapsed;
+        if (!_settings.ShowRyzenTuner) PillRyzenTuner.Visibility = Visibility.Collapsed;
 
         UpdateLayout();
         RepositionOverlay();
@@ -178,6 +180,13 @@ public partial class GamingOverlayWindow : Window
         TxtTimer.Text = snap.TimerText;
         TxtBottleneck.Text = snap.BottleneckText;
         TxtBottleneck.Foreground = GetBrush(snap.BottleneckColorHex, Color.FromRgb(0x94, 0xA0, 0xB8));
+        bool showRt = _settings.ShowRyzenTuner && !string.IsNullOrWhiteSpace(snap.RyzenTunerText);
+        PillRyzenTuner.Visibility = showRt ? Visibility.Visible : Visibility.Collapsed;
+        if (showRt)
+        {
+            TxtRyzenTuner.Text = snap.RyzenTunerText;
+            TxtRyzenTuner.Foreground = GetBrush(snap.RyzenTunerColorHex, Color.FromRgb(0xE8, 0x76, 0x35));
+        }
     }
 
     private void RepositionOverlay()

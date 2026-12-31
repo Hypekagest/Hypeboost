@@ -55,9 +55,14 @@
                 <TextBlock x:Name="TxtTimer" Text="15.6 ms" Foreground="#8DA5FF" FontFamily="Cascadia Mono, Consolas" FontSize="11.5" VerticalAlignment="Center" />
             </StackPanel>
 
-            <StackPanel x:Name="PillBottleneck" Orientation="Horizontal" Visibility="Collapsed">
+            <StackPanel x:Name="PillBottleneck" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,10,0">
                 <TextBlock Text="BN " Foreground="#68738A" FontSize="10.5" VerticalAlignment="Center" />
                 <TextBlock x:Name="TxtBottleneck" Text="OFF" Foreground="#94A0B8" FontFamily="Cascadia Mono, Consolas" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <StackPanel x:Name="PillRyzenTuner" Orientation="Horizontal" Visibility="Collapsed">
+                <TextBlock Text="RT " Foreground="#E87635" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock x:Name="TxtRyzenTuner" Text="" Foreground="#E87635" FontFamily="Cascadia Mono, Consolas" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" />
             </StackPanel>
         </StackPanel>
     </Border>

@@ -51,6 +51,7 @@ public partial class MainWindow : Window
     private readonly FrametimeMonitorService _frametime = new();
     private readonly StutterFlightRecorderService _stutter = new();
     private readonly BottleneckTelemetryService _bottleneck = new();
+    private readonly Services.RyzenTunerBridgeReader _rtBridge = new();
     private readonly InGameAbBenchmarkService _abBench = new(Engine.AppDir);
     private readonly StartupTaskService _startupService = new();
     private readonly GlobalHotkeyService _hotkeys = new();
@@ -91,6 +92,9 @@ public partial class MainWindow : Window
         // Applica il tema accento salvato (default: Blu / Indaco Fluent)
         ApplySavedThemeAccent();
         CacheHardwareOverview();
+        BtnOpenRyzenTuner.Visibility = Services.RyzenTunerBridgeReader.FindInstalledRyzenTunerExe() != null
+            ? Visibility.Visible
+            : Visibility.Collapsed;
 
         _procView = CollectionViewSource.GetDefaultView(LiveProcs);
         _procView.Filter = FilterProc;
@@ -1805,6 +1809,7 @@ public partial class MainWindow : Window
             ChkHudRam.IsChecked = _set.Hud.ShowRam;
             ChkHudTimer.IsChecked = _set.Hud.ShowTimer;
             ChkHudBottleneck.IsChecked = _set.Hud.ShowBottleneck;
+            ChkHudRyzenTuner.IsChecked = _set.Hud.ShowRyzenTuner;
         }
         finally { _suppressSettingsEvents = false; }
     }
@@ -1876,6 +1881,7 @@ public partial class MainWindow : Window
         _set.Hud.ShowRam = ChkHudRam.IsChecked == true;
         _set.Hud.ShowTimer = ChkHudTimer.IsChecked == true;
         _set.Hud.ShowBottleneck = ChkHudBottleneck.IsChecked == true;
+        _set.Hud.ShowRyzenTuner = ChkHudRyzenTuner.IsChecked == true;
         _set.Save();
         SetHudVisible(_set.Hud.Enabled);
     }
@@ -1959,6 +1965,7 @@ public partial class MainWindow : Window
         if (_hudWindow != null && _hudWindow.IsVisible)
         {
             bool boosted = Engine.HasSnapshot || _gameBoostPro.IsEngaged;
+            var rtSnap = _set.Hud.ShowRyzenTuner ? _rtBridge.ReadLiveStatus() : new Services.RyzenTunerBridgeSnapshot();
             _hudWindow.UpdateTelemetry(new HudTelemetrySnapshot
             {
                 StatusText = boosted ? "BOOST ON" : "STANDBY",
@@ -1972,8 +1979,22 @@ public partial class MainWindow : Window
                 RamText = $"{gbSnap.AvailableRamMB} MB",
                 TimerText = $"{gbSnap.CurrentTimerResolutionMs:0.00} ms",
                 BottleneckText = bnSnap.HudCompactText,
-                BottleneckColorHex = bnSnap.BadgeColorHex
+                BottleneckColorHex = bnSnap.BadgeColorHex,
+                RyzenTunerText = rtSnap.IsLive ? rtSnap.HudCompactText : "",
+                RyzenTunerColorHex = rtSnap.HudColorHex
             });
+        }
+    }
+
+    private void OnOpenRyzenTuner(object s, RoutedEventArgs e)
+    {
+        if (!Services.RyzenTunerBridgeReader.TryLaunchRyzenTuner(out string msg))
+        {
+            MessageBox.Show(this, msg, "HypeSuite — RyzenTuner", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        else
+        {
+            Term("ok", msg);
         }
     }
 

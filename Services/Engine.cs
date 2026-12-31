@@ -12,7 +12,7 @@ namespace HypeBoost;
 
 public static class Engine
 {
-    public const string CurrentVersion = "4.1.0";
+    public const string CurrentVersion = "4.1.1";
 
     private static readonly string Dir = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HypeBoost");

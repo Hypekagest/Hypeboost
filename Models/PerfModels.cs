@@ -25,6 +25,7 @@ public sealed class HudOverlaySettings
     public bool ShowRam { get; set; } = true;
     public bool ShowTimer { get; set; } = false;
     public bool ShowBottleneck { get; set; } = false;
+    public bool ShowRyzenTuner { get; set; } = true;
     public bool ShowStatus { get; set; } = true;
 }
 
@@ -42,6 +43,8 @@ public sealed class HudTelemetrySnapshot
     public string TimerText { get; init; } = "15.6 ms";
     public string BottleneckText { get; init; } = "OFF";
     public string BottleneckColorHex { get; init; } = "#94A0B8";
+    public string RyzenTunerText { get; init; } = "";
+    public string RyzenTunerColorHex { get; init; } = "#E87635";
 }
 
 // ---- Opt-In Live Bottleneck Detector & RyzenTuner IPC Bridge (Option 3) ----
