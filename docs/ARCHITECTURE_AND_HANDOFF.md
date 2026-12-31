@@ -2,7 +2,7 @@
 
 > **Author / Owner:** Hypekagest (`andrea.sponchiado95@gmail.com`)  
 > **Repository:** `https://github.com/Hypekagest/Hypeboost`  
-> **Current Milestone:** `v4.0.0` (Holy Grail Gaming Suite + Windows 11 Fluent Dark UI)  
+> **Current Milestone:** `v4.1.0` (Holy Grail Gaming Suite + Windows 11 Fluent Dark UI + Opt-In RyzenTuner Bridge & Bottleneck Live)  
 > **Target Runtime:** `.NET 10` (`net10.0-windows`, WPF + WinForms Tray, x64, `AllowUnsafeBlocks=true`)  
 > **Companion Project:** `f:\src\RyzenTuner` (v5.1.x, `.NET 10` WPF — AMD Ryzen CPU/RAM/Radeon hardware tuning)
 
@@ -27,6 +27,7 @@
 | **v3.0** *(Fase 1 + Fase 2)* | Migrated to `.NET 10` WPF modular layout (`Models/`, `Services/`, `Views/`). Added `SecurityHelper` (HTTPS GitHub host pinning, de-elevated browser/folder launch, `System32` binary resolution), `GameBoostProService` (0.5 ms timer, ISLC Standby RAM purge, `BelowNormal` + tail-core restraint with PID-reuse guard, reversible 3-state OS Audit), `GlobalHotkeyService`, `StartupTaskService`, `FrametimeMonitorService` (`HypeBoostFpsEtw`), `StutterFlightRecorderService` (16 MB zero-alloc ring buffer, `HypeBoostStutterEtw`/`HypeBoostKernelStutterEtw`, 1-click culprit `Limita`/`Chiudi`), `InGameAbBenchmarkService` (vetoes 1%/0.1% low regressions), `GamingOverlayWindow` (click-through Micro-HUD), and `BottleneckAuditService` (`cfgmgr32.dll` ReBAR/SAM, VBS/HVCI, display Hz). |
 | **v3.1** *(FPS & Hardware Aware)* | Added real CPU P-core/E-core topology via `GetLogicalProcessorInformationEx`, GPU Architecture & Upscaler Advisor (e.g., RX 6900 XT RDNA 2 → `FSR 3.1` vs FSR 4 INT8 overhead warning, RDNA 4 FP8, RTX DLSS+Reflex, Arc XeSS), Call of Duty config optimizer with automatic `.hypeboost.bak` backup, per-game FSO toggle, plus reversible `NetworkThrottlingIndex`, `GameDVR`, `PCIe ASPM`, and `GPU MSI Mode` OS checks. Fixed implicit dark `ListBox` style globally. |
 | **v4.0** *(Full Holy Grail + Fluent UI)* | Added **Dynamic ProBalance** (auto-restrains background CPU spikes >12%), **USB Selective Suspend OFF** & **Mouse Acceleration 1:1 Raw OFF** (live `SPI_SETMOUSE`), **Shader Cache Doctor** (AMD/NVIDIA/DirectX live scan + 1-click clean), **Top Driver DPC Watch** in Stuttermeter, **Per-Game Control Center** (Anti-Cheat detection, per-`.exe` Exploit Protection CFG override, per-folder Windows Defender exclusion with broad-root guardrail, per-game P-Core / Primary-CCD CPU affinity, Upscaler DLL Inspector with strict single-player-only local DLL swap & `.hypeboost.bak` backup), **Multi-Game Config Optimizer Hub** (CoD BO6/Warzone `@0;...` + `.txt0/.txt1` mirror sync + `CorpseLimit`/`BloodLimit`/`SubdivisionLevel`/`ClutterMaxDist`, UE4/UE5 `Engine.ini` VRAM-aware `PoolSize`, Fortnite, Apex Legends, CS2 + *"Applica & A/B"* workflow), **Windows 11 Fluent Dark UI Redesign (Option C)** with Home Dashboard, Bento KPI grid, native Toggle Switches, monochrome `Segoe Fluent Icons`, live 4-accent theme switcher (`Indigo`, `Crimson`, `Emerald`, `Amber`), collapsible terminal strip, bottom hardware status bar, and **persistent multi-drive (`C:`–`Z:`) game discovery cache** (`discovered_games_cache.json`). |
+| **v4.1** *(Option 3 — Opt-In Ecosystem & Bottleneck Live)* | Implemented **strictly opt-in** (default OFF in Settings) **Live CPU vs GPU Bottleneck Detector** (`BottleneckTelemetryService.cs` — native PDH `\GPU Engine(*engtype_3D*)\Utilization Percentage` + `GetSystemTimes`, zero overhead when OFF, live badge in View 4 + optional Micro-HUD pill) and **Opt-In Local Named Pipe IPC Bridge** (`HypeBoost_RyzenTuner_IPC_v1`): `RyzenTunerBridgeService.cs` client in HypeBoost (with CPU/GPU sub-toggles & *"Testa Connessione Bridge"* in *Impostazioni*) + `HypeBoostBridgeServer.cs` server in `RyzenTuner` (restricted `PipeSecurity` ACL to current user SID & Administrators, wired cleanly into existing P1-22 pre-game desktop snapshot + `ALL (GAME)` CPU override + Radeon ADLX / NVIDIA GPU profile sync & restore without duplicating Game-Boost). |
 
 ---
 
@@ -53,6 +54,8 @@ f:\src\HypeBoost\
 │   ├── GameConfigOptimizerService.cs       # Multi-Game Optimizer (CoD :0.0/@0;/txt0+txt1 mirrors, UE4/UE5 Engine.ini, Fortnite, Apex, CS2) + per-game FSO toggle
 │   ├── GameDiscoveryService.cs             # Multi-drive (C–Z) + multi-store (Steam HKCU/HKLM/VDF, Epic, GOG, Ubisoft, EA, Xbox, Battle.net/Uninstall DisplayIcon) + persistent JSON cache
 │   ├── BottleneckAuditService.cs           # GPU Upscaler Advisor, PCIe ReBAR/SAM (cfgmgr32.dll), VBS/HVCI, display Hz + cap advice, RAM hogs, CoD workers
+│   ├── BottleneckTelemetryService.cs       # Opt-in live PDH GPU 3D % vs CPU % Bottleneck Detector (zero overhead when disabled)
+│   ├── RyzenTunerBridgeService.cs          # Opt-in Named Pipe IPC client (HypeBoost_RyzenTuner_IPC_v1) for CPU/GPU gaming profile sync
 │   ├── FrametimeMonitorService.cs          # Isolated ETW session (HypeBoostFpsEtw) for live Avg / 1% Low / 0.1% Low / P99 / Stutter %
 │   ├── StutterFlightRecorderService.cs     # 16 MB zero-alloc ETW flight recorder (HypeBoostStutterEtw / HypeBoostKernelStutterEtw), root-cause scoring, Top Driver DPC Watch
 │   ├── InGameAbBenchmarkService.cs         # Objective A/B comparator (vetoes 1%/0.1% low regressions, cross-game, <5 samples) + Markdown export
@@ -65,8 +68,21 @@ f:\src\HypeBoost\
 └── docs/
     └── ARCHITECTURE_AND_HANDOFF.md         # This document
 
-f:\src\HypeBoost.Tests\                     # Standalone STA .NET 10 automated verification suite (144+ assertions)
+f:\src\HypeBoost.Tests\                     # Standalone STA .NET 10 automated verification suite (155 assertions)
+f:\src\RyzenTuner\Services\HypeBoostBridgeServer.cs  # Opt-in ACL-restricted Named Pipe IPC server in RyzenTuner
 ```
+
+---
+
+## 3b. Opt-In IPC Bridge Protocol (`HypeBoost_RyzenTuner_IPC_v1`)
+
+- **Opt-In Guarantee**: Both `HypeBoost` (`Settings.EnableRyzenTunerBridge = false`) and `RyzenTuner` (`AppSettings.EnableHypeBoostBridge = false`) ship with the bridge **disabled by default**. No pipe is created or connected unless explicitly enabled in Settings.
+- **Security**: `HypeBoostBridgeServer` uses `NamedPipeServerStreamAcl.Create` with a `PipeSecurity` ACL restricted solely to `WindowsIdentity.GetCurrent().User` and `BuiltinAdministratorsSid`. No TCP/UDP sockets are opened.
+- **Transport**: Single-line UTF-8 JSON request/response (`\n`-delimited), 400 ms client connect timeout, non-blocking fallback if RyzenTuner is closed.
+- **Commands**:
+  - `PING` → returns `{ Success, ServerApp, ServerVersion, Message }`.
+  - `ENGAGE_GAMING` (`GameName`, `EnableCpuProfile`, `EnableGpuProfile`) → captures pre-game CPU/GPU desktop snapshots in RyzenTuner, applies `ALL (GAME)` CPU override and/or Radeon ADLX / NVIDIA GPU gaming profile (never starts RyzenTuner's own Game-Boost to avoid OS-layer duplication).
+  - `DISENGAGE_GAMING` → restores exact pre-game CPU & GPU desktop profiles in RyzenTuner.
 
 ---
 
@@ -113,11 +129,8 @@ dotnet build f:\src\HypeBoost.Tests\HypeBoost.Tests.csproj -c Release --no-resto
 
 ## 6. Roadmap & High-Leverage Improvements for Next Engineers / AI Agents
 
-1. **Opt-In Ecosystem Bridge (`HypeBoost ↔ RyzenTuner`) + Live CPU vs GPU Bottleneck Detector** *(in active implementation as Option 3)*:
-   - Local Named Pipe IPC (`HypeBoost_RyzenTuner_IPC_v1`, strictly opt-in in Settings, OFF by default) so Auto-Boost activates RyzenTuner's CPU/GPU Gaming profiles on game launch and restores Idle/Silent profiles on exit.
-   - Live PDH GPU 3D % vs CPU % Bottleneck Detector (`GPU-BOUND` vs `CPU/RAM-BOUND`) integrated into View 4, Micro-HUD, and A/B Benchmark.
-2. **Real Desktop QA Matrix (Admin + Live 3D Games)**:
-   - Unit tests cover 144+ pure/simulated assertions; live desktop verification is still recommended after major releases for: ETW capture over DX12/Vulkan borderless fullscreen games, click-through Micro-HUD multi-monitor DPI scaling, real `Set-ProcessMitigation` / `Add-MpPreference` UAC flows, and `Auto-Boost` → `Auto-Restore` end-to-end loops.
+1. **Real Desktop QA Matrix (Admin + Live 3D Games)**:
+   - Unit tests cover 155 pure/simulated + live Named Pipe loopback assertions; live desktop verification is still recommended after major releases for: ETW capture over DX12/Vulkan borderless fullscreen games, click-through Micro-HUD multi-monitor DPI scaling, real `Set-ProcessMitigation` / `Add-MpPreference` UAC flows, live PDH GPU 3D counters, and `HypeBoost ↔ RyzenTuner` end-to-end Boost → Restore loops.
 3. **Future Feature Ideas (Zero-Placebo Only)**:
    - **Per-Game Auto-Profile Switcher**: bind a specific HypeBoost process profile (e.g. *Competitivo* vs *Gaming + Streaming*) to each monitored game.
    - **JSON-Driven Community Game Config Recipes**: load extra game optimizer recipes (Valorant, Battlefield, Cyberpunk 2077, Escape from Tarkov `local.ini`/`graphics.ini`) from a signed/HTTPS-pinned `game_recipes.json` on GitHub.

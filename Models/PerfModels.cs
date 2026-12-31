@@ -24,6 +24,7 @@ public sealed class HudOverlaySettings
     public bool ShowStutter { get; set; } = true;
     public bool ShowRam { get; set; } = true;
     public bool ShowTimer { get; set; } = false;
+    public bool ShowBottleneck { get; set; } = false;
     public bool ShowStatus { get; set; } = true;
 }
 
@@ -39,6 +40,54 @@ public sealed class HudTelemetrySnapshot
     public string StutterColorHex { get; init; } = "#3DDC97";
     public string RamText { get; init; } = "-- MB";
     public string TimerText { get; init; } = "15.6 ms";
+    public string BottleneckText { get; init; } = "OFF";
+    public string BottleneckColorHex { get; init; } = "#94A0B8";
+}
+
+// ---- Opt-In Live Bottleneck Detector & RyzenTuner IPC Bridge (Option 3) ----
+public enum BottleneckCategory
+{
+    Disabled = 0,
+    Idle = 1,
+    GpuBound = 2,
+    CpuOrRamBound = 3,
+    Balanced = 4
+}
+
+public sealed class BottleneckLiveSnapshot
+{
+    public bool IsEnabled { get; init; }
+    public bool IsSensorAvailable { get; init; }
+    public double Gpu3dUtilizationPct { get; init; }
+    public double CpuUtilizationPct { get; init; }
+    public BottleneckCategory Category { get; init; } = BottleneckCategory.Disabled;
+    public string BadgeText { get; init; } = "OFF";
+    public string BadgeColorHex { get; init; } = "#68738A";
+    public string HudCompactText { get; init; } = "OFF";
+    public string SummaryLine { get; init; } = "Bottleneck Detector Live disattivato.";
+    public string Advice { get; init; } = "";
+}
+
+public sealed class BridgeCommandRequest
+{
+    public int ProtocolVersion { get; set; } = 1;
+    public string Action { get; set; } = "";
+    public string GameName { get; set; } = "";
+    public bool EnableCpuProfile { get; set; } = true;
+    public bool EnableGpuProfile { get; set; } = true;
+    public string SourceApp { get; set; } = "HypeBoost";
+    public string SourceVersion { get; set; } = Engine.CurrentVersion;
+}
+
+public sealed class BridgeCommandResponse
+{
+    public bool Success { get; set; }
+    public bool Reachable { get; set; }
+    public string ServerApp { get; set; } = "";
+    public string ServerVersion { get; set; } = "";
+    public string Message { get; set; } = "";
+    public bool CpuProfileApplied { get; set; }
+    public bool GpuProfileApplied { get; set; }
 }
 
 // ---- Benchmark A/B In-Game ----

@@ -12,7 +12,7 @@ namespace HypeBoost;
 
 public static class Engine
 {
-    public const string CurrentVersion = "4.0.0";
+    public const string CurrentVersion = "4.1.0";
 
     private static readonly string Dir = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HypeBoost");
@@ -331,13 +331,13 @@ public static class Engine
                                         set.GameBoost.EnableBackgroundRestraint ||
                                         restrainTargets.Count > 0);
 
-            if (toStop.Count + closeTargetNorms.Count + restrainTargets.Count == 0 && !hasGameBoostProWork)
+            if (toStop.Count + closeTargetNorms.Count + restrainTargets.Count == 0 && !hasGameBoostProWork && !set.EnableRyzenTunerBridge)
             {
                 log("warn", "Nessuno degli elementi selezionati e' attivo: non c'e' nulla da chiudere.");
                 return;
             }
 
-            int totalSteps = toStop.Count + closeTargetNorms.Count + (set.SwitchPowerPlan ? 1 : 0) + (hasGameBoostProWork ? 1 : 0);
+            int totalSteps = toStop.Count + closeTargetNorms.Count + (set.SwitchPowerPlan ? 1 : 0) + (hasGameBoostProWork ? 1 : 0) + (set.EnableRyzenTunerBridge ? 1 : 0);
             int step = 0;
 
             ulong availBefore = NativeHelper.GetAvailablePhysicalMemoryBytes();
@@ -389,6 +389,14 @@ public static class Engine
                 gameProf.AffinityMode != GameAffinityMode.Default)
             {
                 GameBoostProService.TryApplyGameAffinity(activeGameName, gameProf.AffinityMode, log);
+            }
+
+            // 2c. Bridge IPC opzionale verso RyzenTuner (solo se attivato esplicitamente nelle Impostazioni!)
+            if (set.EnableRyzenTunerBridge)
+            {
+                step++;
+                onProgress?.Invoke(step, Math.Max(1, totalSteps), "Sincronizzazione profilo hardware RyzenTuner...");
+                RyzenTunerBridgeService.NotifyEngageGaming(set, activeGameName, log);
             }
 
             // 3. Servizi
@@ -680,6 +688,11 @@ public static class Engine
         GameBoostProService gameBoostPro)
     {
         gameBoostPro.Disengage(log);
+
+        if (set.EnableRyzenTunerBridge)
+        {
+            RyzenTunerBridgeService.NotifyDisengageGaming(set, log);
+        }
 
         if (!HasSnapshot)
         {

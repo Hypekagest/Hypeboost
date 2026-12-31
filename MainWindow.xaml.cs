@@ -50,6 +50,7 @@ public partial class MainWindow : Window
     private readonly GameBoostProService _gameBoostPro = new(Engine.AppDir);
     private readonly FrametimeMonitorService _frametime = new();
     private readonly StutterFlightRecorderService _stutter = new();
+    private readonly BottleneckTelemetryService _bottleneck = new();
     private readonly InGameAbBenchmarkService _abBench = new(Engine.AppDir);
     private readonly StartupTaskService _startupService = new();
     private readonly GlobalHotkeyService _hotkeys = new();
@@ -146,6 +147,7 @@ public partial class MainWindow : Window
         LoadActiveProfileItems();
 
         PopulateSettingsControls();
+        _bottleneck.SetEnabled(_set.EnableBottleneckTelemetry);
         RefreshMonitoredGamesList();
         LoadCachedDiscoveredGames();
         RefreshAudit();
@@ -251,6 +253,7 @@ public partial class MainWindow : Window
     private void OnGoOsAudit(object s, RoutedEventArgs e) => NavOsAudit.IsChecked = true;
     private void OnGoPerf(object s, RoutedEventArgs e) => NavPerf.IsChecked = true;
     private void OnGoGames(object s, RoutedEventArgs e) => NavGames.IsChecked = true;
+    private void OnGoSettings(object s, RoutedEventArgs e) => NavSettings.IsChecked = true;
 
     private async void OnScanGamesFromHome(object s, RoutedEventArgs e)
     {
@@ -1543,6 +1546,15 @@ public partial class MainWindow : Window
             ChkHotkeys.IsChecked = _set.EnableGlobalHotkeys;
             ChkStartupMin.IsChecked = _set.StartMinimizedOnStartup;
             ChkStartupTask.IsChecked = _startupService.IsTaskRegistered();
+            ChkEnableRtBridge.IsChecked = _set.EnableRyzenTunerBridge;
+            ChkRtBridgeCpu.IsChecked = _set.BridgeActivateCpuProfile;
+            ChkRtBridgeGpu.IsChecked = _set.BridgeActivateGpuProfile;
+            ChkRtBridgeCpu.IsEnabled = _set.EnableRyzenTunerBridge;
+            ChkRtBridgeGpu.IsEnabled = _set.EnableRyzenTunerBridge;
+            ChkEnableBottleneckLive.IsChecked = _set.EnableBottleneckTelemetry;
+            TxtRtBridgeStatus.Text = _set.EnableRyzenTunerBridge
+                ? "Bridge attivo: pronto a sincronizzare CPU/GPU con RyzenTuner al Boost."
+                : "Bridge disattivato (nessuna connessione IPC aperta).";
             TxtGithubUrl.Text = _set.GithubUrl;
             ConfigSourceTxt.Text = $"Sorgente config.json: {Engine.GetConfigSourceLabel()} ({_cfg.services.Count} servizi, {_cfg.processes.Count} processi).";
 
@@ -1572,11 +1584,50 @@ public partial class MainWindow : Window
         _set.MinimizeToTray = ChkMinimizeToTray.IsChecked == true;
         _set.EnableGlobalHotkeys = ChkHotkeys.IsChecked == true;
         _set.StartMinimizedOnStartup = ChkStartupMin.IsChecked == true;
+        _set.EnableRyzenTunerBridge = ChkEnableRtBridge.IsChecked == true;
+        _set.BridgeActivateCpuProfile = ChkRtBridgeCpu.IsChecked == true;
+        _set.BridgeActivateGpuProfile = ChkRtBridgeGpu.IsChecked == true;
+        _set.EnableBottleneckTelemetry = ChkEnableBottleneckLive.IsChecked == true;
         _set.Save();
+
+        ChkRtBridgeCpu.IsEnabled = _set.EnableRyzenTunerBridge;
+        ChkRtBridgeGpu.IsEnabled = _set.EnableRyzenTunerBridge;
+        TxtRtBridgeStatus.Text = _set.EnableRyzenTunerBridge
+            ? "Bridge attivo: pronto a sincronizzare CPU/GPU con RyzenTuner al Boost."
+            : "Bridge disattivato (nessuna connessione IPC aperta).";
+        _bottleneck.SetEnabled(_set.EnableBottleneckTelemetry);
 
         _watcher.SetEnabled(_set.AutoBoostEnabled);
         _hotkeys.Attach(this, _set.EnableGlobalHotkeys);
         Refresh();
+    }
+
+    private async void OnTestRyzenTunerBridge(object s, RoutedEventArgs e)
+    {
+        BtnTestRtBridge.IsEnabled = false;
+        TxtRtBridgeStatus.Text = "Invio PING a RyzenTuner...";
+        TxtRtBridgeStatus.Foreground = InfoBrush;
+        try
+        {
+            var resp = await RyzenTunerBridgeService.PingAsync();
+            if (resp.Success)
+            {
+                string ver = string.IsNullOrWhiteSpace(resp.ServerVersion) ? "" : $" v{resp.ServerVersion}";
+                TxtRtBridgeStatus.Text = $"Connesso a {resp.ServerApp}{ver}: {resp.Message}";
+                TxtRtBridgeStatus.Foreground = OkBrush;
+                Term("ok", $"[RyzenTuner Bridge] PING OK -> {resp.ServerApp}{ver}");
+            }
+            else
+            {
+                TxtRtBridgeStatus.Text = resp.Message;
+                TxtRtBridgeStatus.Foreground = WarnBrush;
+                Term("warn", $"[RyzenTuner Bridge] {resp.Message}");
+            }
+        }
+        finally
+        {
+            BtnTestRtBridge.IsEnabled = true;
+        }
     }
 
     private void OnToggleStartupTask(object s, RoutedEventArgs e)
@@ -1731,6 +1782,7 @@ public partial class MainWindow : Window
         _watcher.Dispose();
         _frametime.Dispose();
         _stutter.Dispose();
+        _bottleneck.Dispose();
         _gameBoostPro.Dispose();
         _tray.Dispose();
     }
@@ -1752,6 +1804,7 @@ public partial class MainWindow : Window
             ChkHudStutter.IsChecked = _set.Hud.ShowStutter;
             ChkHudRam.IsChecked = _set.Hud.ShowRam;
             ChkHudTimer.IsChecked = _set.Hud.ShowTimer;
+            ChkHudBottleneck.IsChecked = _set.Hud.ShowBottleneck;
         }
         finally { _suppressSettingsEvents = false; }
     }
@@ -1822,6 +1875,7 @@ public partial class MainWindow : Window
         _set.Hud.ShowStutter = ChkHudStutter.IsChecked == true;
         _set.Hud.ShowRam = ChkHudRam.IsChecked == true;
         _set.Hud.ShowTimer = ChkHudTimer.IsChecked == true;
+        _set.Hud.ShowBottleneck = ChkHudBottleneck.IsChecked == true;
         _set.Save();
         SetHudVisible(_set.Hud.Enabled);
     }
@@ -1835,6 +1889,22 @@ public partial class MainWindow : Window
 
         var gbSnap = _gameBoostPro.GetSnapshot();
         var stStats = _stutter.BuildSessionStats();
+        bool needBn = _set.EnableBottleneckTelemetry && (ViewPerf.IsVisible || (_hudWindow != null && _hudWindow.IsVisible && _set.Hud.ShowBottleneck));
+        BottleneckLiveSnapshot bnSnap = needBn
+            ? _bottleneck.Sample(ft.IsLive)
+            : new BottleneckLiveSnapshot
+            {
+                IsEnabled = _set.EnableBottleneckTelemetry,
+                BadgeText = _set.EnableBottleneckTelemetry ? "ATTIVO" : "OFF",
+                BadgeColorHex = _set.EnableBottleneckTelemetry ? "#4ADE80" : "#68738A",
+                HudCompactText = "OFF",
+                SummaryLine = _set.EnableBottleneckTelemetry
+                    ? "Bottleneck Detector Live pronto."
+                    : "Bottleneck Detector Live disattivato (opzionale — attivalo in Impostazioni).",
+                Advice = _set.EnableBottleneckTelemetry
+                    ? "Apri un gioco 3D per rilevare GPU-BOUND vs CPU/RAM-BOUND."
+                    : "Zero overhead quando spento. Se attivo mostra in tempo reale GPU-BOUND vs CPU/RAM-BOUND."
+            };
 
         if (ViewPerf.IsVisible || _etwFpsEnabled)
         {
@@ -1859,6 +1929,17 @@ public partial class MainWindow : Window
                 PerfGameNameTxt.Text = ft.StatusBadge;
             }
             PerfEtwStatusTxt.Text = _etwFpsEnabled ? $"ETW: {_frametime.LastEtwStatus}" : "ETW: fermo";
+
+            PerfBnBadgeTxt.Text = bnSnap.BadgeText;
+            PerfBnBadgeTxt.Foreground = bnSnap.Category switch
+            {
+                BottleneckCategory.GpuBound => CmdBrush,
+                BottleneckCategory.CpuOrRamBound => WarnBrush,
+                BottleneckCategory.Balanced => OkBrush,
+                _ => InfoBrush
+            };
+            PerfBnSummaryTxt.Text = bnSnap.SummaryLine;
+            PerfBnAdviceTxt.Text = bnSnap.Advice;
         }
 
         if (_abBench.IsRecording)
@@ -1889,7 +1970,9 @@ public partial class MainWindow : Window
                 StutterText = stStats.IsArmed ? stStats.HudCompactText : (ft.IsLive ? $"{ft.StutterPercent:F1}%" : "OFF"),
                 StutterColorHex = stStats.IsArmed ? stStats.HudColorHex : (ft.StutterPercent >= 3.0 ? "#FFB020" : "#3DDC97"),
                 RamText = $"{gbSnap.AvailableRamMB} MB",
-                TimerText = $"{gbSnap.CurrentTimerResolutionMs:0.00} ms"
+                TimerText = $"{gbSnap.CurrentTimerResolutionMs:0.00} ms",
+                BottleneckText = bnSnap.HudCompactText,
+                BottleneckColorHex = bnSnap.BadgeColorHex
             });
         }
     }

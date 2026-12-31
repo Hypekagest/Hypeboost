@@ -1007,6 +1007,26 @@
 
                 <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
                   <StackPanel>
+                    <TextBlock Text="Integrazione Ecosistema RyzenTuner &amp; Bottleneck Live (Opzionale)" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock Text="Disattivate di default: attivale solo se vuoi collegare HypeBoost a RyzenTuner via Named Pipe locale o misurare il collo di bottiglia GPU/CPU in tempo reale." FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                    <CheckBox x:Name="ChkEnableRtBridge" Style="{StaticResource ToggleSwitch}" Content="Abilita Bridge IPC con RyzenTuner (sync automatico profili hardware CPU/GPU al Boost)" Margin="0,0,0,10" Checked="OnQuickSettingChanged" Unchecked="OnQuickSettingChanged"/>
+                    <StackPanel Margin="26,0,0,10">
+                      <CheckBox x:Name="ChkRtBridgeCpu" Style="{StaticResource ToggleSwitch}" Content="Applica profilo CPU Gaming (ALL GAME) su RyzenTuner durante il Boost" Margin="0,0,0,8" Checked="OnQuickSettingChanged" Unchecked="OnQuickSettingChanged"/>
+                      <CheckBox x:Name="ChkRtBridgeGpu" Style="{StaticResource ToggleSwitch}" Content="Applica profilo GPU Radeon/NVIDIA su RyzenTuner durante il Boost e ripristina all'uscita" Margin="0,0,0,8" Checked="OnQuickSettingChanged" Unchecked="OnQuickSettingChanged"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                      <Button x:Name="BtnTestRtBridge" Style="{StaticResource SmallBtn}" Content="Testa Connessione Bridge" Margin="0,0,10,0" Click="OnTestRyzenTunerBridge"/>
+                      <TextBlock x:Name="TxtRtBridgeStatus" Text="Bridge disattivato (nessuna connessione IPC aperta)." FontSize="11.5" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <Border Height="1" Background="{StaticResource BorderSubtle}" Margin="0,2,0,12"/>
+                    <CheckBox x:Name="ChkEnableBottleneckLive" Style="{StaticResource ToggleSwitch}" Content="Abilita Bottleneck Detector Live (PDH GPU 3D % vs CPU % in FPS/HUD — zero driver kernel)" Checked="OnQuickSettingChanged" Unchecked="OnQuickSettingChanged"/>
+                  </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+                  <StackPanel>
                     <TextBlock Text="GitHub &amp; Aggiornamenti (HTTPS pinned)" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
                     <TextBlock Text="Repository GitHub:" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,4"/>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
@@ -1086,6 +1106,25 @@
                   </Border>
                 </UniformGrid>
 
+                <!-- Bottleneck Live Detector Strip (Opt-In dalle Impostazioni) -->
+                <Border Style="{StaticResource CardBorder}" Padding="14,10" Margin="0,0,0,12">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="PerfBnBadgeBorder" Background="{StaticResource BgElevated}" CornerRadius="6" Padding="10,4" Margin="0,0,12,0" VerticalAlignment="Center">
+                      <TextBlock x:Name="PerfBnBadgeTxt" Text="OFF" FontFamily="Cascadia Mono, Consolas" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMuted}"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                      <TextBlock x:Name="PerfBnSummaryTxt" Text="Bottleneck Detector Live disattivato (opzionale — attivalo in Impostazioni)." FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap"/>
+                      <TextBlock x:Name="PerfBnAdviceTxt" Text="Zero overhead quando spento. Se attivo mostra in tempo reale GPU-BOUND vs CPU/RAM-BOUND." FontSize="11" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource SmallBtn}" Content="Impostazioni" VerticalAlignment="Center" Click="OnGoSettings"/>
+                  </Grid>
+                </Border>
+
                 <!-- Micro-HUD Settings + A/B Benchmark -->
                 <Grid Margin="0,0,0,12">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -1122,6 +1161,7 @@
                         <CheckBox x:Name="ChkHudStutter" Content="Stutter" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
                         <CheckBox x:Name="ChkHudRam" Content="RAM" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
                         <CheckBox x:Name="ChkHudTimer" Content="Timer ms" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
+                        <CheckBox x:Name="ChkHudBottleneck" Content="Bottleneck" Margin="0,0,14,6" Checked="OnHudOptionChanged" Unchecked="OnHudOptionChanged"/>
                       </WrapPanel>
                     </StackPanel>
                   </Border>

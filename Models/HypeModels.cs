@@ -295,6 +295,10 @@ public sealed class Settings
     public Dictionary<string, PerGameProfileConfig> PerGameProfiles { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public bool EnableFrametimeMonitor { get; set; } = true;
     public bool EnableStuttermeter { get; set; } = false;
+    public bool EnableRyzenTunerBridge { get; set; } = false;
+    public bool BridgeActivateCpuProfile { get; set; } = true;
+    public bool BridgeActivateGpuProfile { get; set; } = true;
+    public bool EnableBottleneckTelemetry { get; set; } = false;
 
     private static string SettingsPath => Path.Combine(Engine.AppDir, "settings.json");
 

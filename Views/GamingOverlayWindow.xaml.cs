@@ -148,6 +148,7 @@ public partial class GamingOverlayWindow : Window
         TxtStutter.FontSize = fs;
         TxtRam.FontSize = fs;
         TxtTimer.FontSize = fs;
+        TxtBottleneck.FontSize = fs;
 
         TxtStatus.Visibility = _settings.ShowStatus ? Visibility.Visible : Visibility.Collapsed;
         PillFps.Visibility = _settings.ShowFps ? Visibility.Visible : Visibility.Collapsed;
@@ -156,6 +157,7 @@ public partial class GamingOverlayWindow : Window
         PillStutter.Visibility = _settings.ShowStutter ? Visibility.Visible : Visibility.Collapsed;
         PillRam.Visibility = _settings.ShowRam ? Visibility.Visible : Visibility.Collapsed;
         PillTimer.Visibility = _settings.ShowTimer ? Visibility.Visible : Visibility.Collapsed;
+        PillBottleneck.Visibility = _settings.ShowBottleneck ? Visibility.Visible : Visibility.Collapsed;
 
         UpdateLayout();
         RepositionOverlay();
@@ -174,6 +176,8 @@ public partial class GamingOverlayWindow : Window
         TxtStutter.Foreground = GetBrush(snap.StutterColorHex, Color.FromRgb(0x3D, 0xDC, 0x97));
         TxtRam.Text = snap.RamText;
         TxtTimer.Text = snap.TimerText;
+        TxtBottleneck.Text = snap.BottleneckText;
+        TxtBottleneck.Foreground = GetBrush(snap.BottleneckColorHex, Color.FromRgb(0x94, 0xA0, 0xB8));
     }
 
     private void RepositionOverlay()
